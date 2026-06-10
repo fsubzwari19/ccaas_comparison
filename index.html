@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCaaS Platform Comparison 2026 | QNF Global</title>
+<style>
+  :root {
+    --amber: #F5A520;
+    --navy: #0D2040;
+    --teal: #0CB8D9;
+    --navy-light: #1a3560;
+    --white: #ffffff;
+    --gray-light: #f4f6f9;
+    --gray-mid: #e0e6ef;
+    --text-dark: #0D2040;
+    --text-mid: #3a4a6b;
+    --green: #27ae60;
+    --red: #e74c3c;
+    --yellow: #f39c12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--gray-light); color: var(--text-dark); }
+
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--amber);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.5rem; font-weight: 700; }
+  header h1 span { color: var(--amber); }
+  header p { font-size: 0.82rem; color: var(--teal); margin-top: 4px; }
+  .badge { background: var(--amber); color: var(--navy); font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; white-space:nowrap; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 32px 0;
+    background: var(--navy);
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 16px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #aab6cc;
+    background: transparent;
+    border: none;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: white; background: var(--navy-light); }
+  .tab.active { background: var(--gray-light); color: var(--navy); }
+
+  .content { padding: 24px 32px; }
+
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    border-left: 4px solid var(--amber);
+    padding-left: 10px;
+  }
+
+  .table-wrapper { overflow-x: auto; margin-bottom: 28px; border-radius: 8px; box-shadow: 0 2px 12px rgba(13,32,64,0.10); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; background: white; }
+  th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  th.amber { background: var(--amber); color: var(--navy); }
+  tr:nth-child(even) td { background: #f8fafd; }
+  tr:hover td { background: #eef4fb; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--gray-mid); vertical-align: top; line-height: 1.45; }
+  td.platform { font-weight: 700; color: var(--navy); min-width: 140px; white-space: nowrap; }
+  td.highlight { background: #fff8e6 !important; border-left: 3px solid var(--amber); }
+  .yes { color: var(--green); font-weight: 600; }
+  .partial { color: var(--yellow); font-weight: 600; }
+  .no { color: var(--red); font-weight: 600; }
+
+  .pricing-section { margin-bottom: 28px; }
+  .tier-label {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .ccs-badge { font-size: 0.7rem; background: var(--amber); color: var(--navy); font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 6px; }
+
+  .rec-box { background: white; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; border-left: 5px solid var(--teal); box-shadow: 0 1px 8px rgba(13,32,64,0.08); }
+  .rec-box h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .rec-box p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; }
+  .rec-box .platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .rec-tag { background: var(--navy); color: white; font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+  .rec-tag.amber { background: var(--amber); color: var(--navy); }
+
+  /* GLOSSARY */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .gloss-card { background: white; border-radius: 8px; padding: 16px 18px; border: 1px solid var(--gray-mid); box-shadow: 0 1px 6px rgba(13,32,64,0.07); }
+  .gloss-card .term { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .gloss-card .platform-tag { font-size: 0.7rem; background: var(--teal); color: white; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 8px; }
+  .gloss-card .platform-tag.amber { background: var(--amber); color: var(--navy); }
+  .gloss-card .platform-tag.gray { background: #6c7a9c; }
+  .gloss-card p { font-size: 0.8rem; color: var(--text-mid); line-height: 1.6; }
+
+  .note { font-size: 0.75rem; color: #888; margin-top: 8px; font-style: italic; }
+  .sources-box { margin-top: 20px; padding: 14px 18px; background: white; border-radius: 8px; border: 1px solid var(--gray-mid); font-size: 0.78rem; color: var(--text-mid); line-height: 1.7; }
+
+  @media (max-width: 700px) {
+    .content { padding: 14px 8px; }
+    header { padding: 14px 12px; }
+    .tabs { padding: 10px 8px 0; }
+    .glossary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>CCaaS Platform Comparison <span>2026</span></h1>
+    <p>12 Platforms · Omnichannel Cloud · Client Recommendation Report</p>
+  </div>
+  <span class="badge">UPDATED JUNE 2026</span>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('overview',this)">Overview &amp; Features</button>
+  <button class="tab" onclick="showTab('pricing',this)">Pricing by Agent Tier</button>
+  <button class="tab" onclick="showTab('integrations',this)">Integrations</button>
+  <button class="tab" onclick="showTab('recommendation',this)">Recommendations</button>
+  <button class="tab" onclick="showTab('glossary',this)">Glossary of Terms</button>
+</div>
+
+<!-- ===================== OVERVIEW TAB ===================== -->
+<div id="tab-overview" class="content">
+  <div class="section-title">Feature Comparison — All 12 Platforms (Call Center Studio = Baseline)</div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Voice</th>
+          <th>Email</th>
+          <th>Chat</th>
+          <th>SMS</th>
+          <th>WhatsApp</th>
+          <th>Social</th>
+          <th>AI / Bot</th>
+          <th>WFM Built-in</th>
+          <th>Quality Mgmt</th>
+          <th>Predictive Dialer</th>
+          <th>PCI-DSS</th>
+          <th>SOC 2</th>
+          <th>Open API</th>
+          <th>No-Code Config</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="platform highlight">Call Center Studio <span class="ccs-badge">BASELINE</span></td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ AI Power Pack</td>
+          <td class="partial">Add-on</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>BPOs, flexible omni, Google Cloud native</td>
+        </tr>
+        <tr>
+          <td class="platform">Genesys Cloud CX</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Native AI</td>
+          <td class="yes">✓ from CX3</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>Enterprise, complex routing, full WFM</td>
+        </tr>
+        <tr>
+          <td class="platform">NICE CXone (Mpower)</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ NEVA AI</td>
+          <td class="yes">✓ Native</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="partial">Some no-code</td>
+          <td>Large enterprise, WFM-heavy, compliance</td>
+        </tr>
+        <tr>
+          <td class="platform">Five9</td>
+          <td class="yes">✓</td><td class="yes">✓ Premium+</td><td class="yes">✓ Premium+</td><td class="yes">✓ Premium+</td>
+          <td class="yes">✓ Premium+</td><td class="partial">Limited</td><td class="yes">✓ IVA</td>
+          <td class="yes">✓ Optimum+</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="partial">Moderate</td>
+          <td>Outbound heavy, enterprise voice</td>
+        </tr>
+        <tr>
+          <td class="platform">Talkdesk</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Native</td>
+          <td class="yes">✓ from Elite</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>Mid-market, AI-first, fintech / FSI</td>
+        </tr>
+        <tr>
+          <td class="platform">Amazon Connect</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="partial">3rd party</td><td class="partial">Limited</td><td class="yes">✓ AWS AI</td>
+          <td class="partial">Add-on</td><td class="yes">✓ Contact Lens</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ AWS native</td><td class="no">Dev required</td>
+          <td>AWS shops, developer-first, pay-as-you-go</td>
+        </tr>
+        <tr>
+          <td class="platform">Twilio Flex</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Custom build</td>
+          <td class="no">Build it</td><td class="partial">Build it</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Fully custom</td><td class="no">Dev required</td>
+          <td>Developer-first, maximum customization</td>
+        </tr>
+        <tr>
+          <td class="platform">RingCentral CC</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ AI Insights</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>UCaaS + CCaaS bundle, enterprise</td>
+        </tr>
+        <tr>
+          <td class="platform">8x8 Contact Center</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>Mid-market, global numbers, XCaaS combo</td>
+        </tr>
+        <tr>
+          <td class="platform">Freshdesk CC (Freshcaller)</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="partial">Add-on</td><td class="partial">Limited</td><td class="partial">Basic</td>
+          <td class="no">Third-party</td><td class="partial">Basic</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>SMB, Freshworks suite users, cost-sensitive</td>
+        </tr>
+        <tr>
+          <td class="platform">Dialpad CC</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="partial">Limited</td><td class="partial">Limited</td><td class="yes">✓ Native AI</td>
+          <td class="partial">Add-on</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>SMB–mid-market, AI-first, UCaaS combo</td>
+        </tr>
+        <tr>
+          <td class="platform">Zendesk Suite + Talk</td>
+          <td class="yes">✓ Talk add-on</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ AI Agents + Copilot</td>
+          <td class="partial">Via add-on</td><td class="yes">✓ Professional+</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>Existing Zendesk shops, ticketing-first CC</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">✓ = Native/included &nbsp;|&nbsp; Partial = add-on or limited scope &nbsp;|&nbsp; ✗ = Not available or requires dev build. Social includes Facebook, X (Twitter), Instagram depending on tier. "WFM" = Workforce Management (scheduling, forecasting, adherence).</p>
+
+  <div class="section-title" style="margin-top:28px">Head-to-Head vs Call Center Studio</div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>CCS Advantage Over This Platform</th>
+          <th>This Platform's Advantage Over CCS</th>
+          <th>G2 Rating</th>
+          <th>Min. Contract</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="platform highlight">Call Center Studio</td><td>Baseline</td><td>Baseline</td><td>4.5 / 5</td><td>Monthly available</td></tr>
+        <tr><td class="platform">Genesys Cloud CX</td><td>Simpler setup, lower entry cost, BPO multi-tenant native</td><td>Largest app marketplace (300+), deepest WFM, enterprise analytics</td><td>4.3 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">NICE CXone</td><td>Flexible pricing, easier BPO multi-tenant, lower entry</td><td>Most mature WFM + AI suite, NEVA real-time agent coaching, best QM tooling</td><td>4.3 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">Five9</td><td>WhatsApp native, more flexible channels at entry, lower cost</td><td>Strongest outbound dialing engine, industry-best Salesforce CTI</td><td>4.0 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">Talkdesk</td><td>BPO multi-tenant, lower SMB entry price, no 3-yr lock-in</td><td>AI baked in every tier, FSI/fintech Experience Cloud pre-built</td><td>4.4 / 5</td><td>3-yr preferred</td></tr>
+        <tr><td class="platform">Amazon Connect</td><td>Full omni out-of-box, no dev team needed, faster go-live</td><td>True pay-per-use (no seat cost), deepest AWS AI, unlimited scale</td><td>4.1 / 5</td><td>None</td></tr>
+        <tr><td class="platform">Twilio Flex</td><td>No-code config, faster deployment, built-in omni channels</td><td>Unlimited customization, embed CC into any product, fully owned UX</td><td>4.2 / 5</td><td>None</td></tr>
+        <tr><td class="platform">RingCentral CC</td><td>More BPO-native, better Google Cloud/AI synergy</td><td>UCaaS+CCaaS bundle value, deepest MS Teams integration, 300+ app gallery</td><td>3.9 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">8x8 CC</td><td>Stronger AI features, WhatsApp native, Google Cloud infra</td><td>Competitive pricing after negotiation, strong global number inventory</td><td>4.0 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">Freshdesk CC</td><td>More omni channels native, better AI, stronger WFM path</td><td>Cheapest entry point by far, Freshworks ecosystem, Shopify native</td><td>4.2 / 5</td><td>Monthly available</td></tr>
+        <tr><td class="platform">Dialpad CC</td><td>More mature BPO features, stronger WhatsApp support</td><td>AI transcription + sentiment live in every plan, UCaaS bundle value</td><td>4.3 / 5</td><td>Annual</td></tr>
+        <tr><td class="platform">Zendesk Suite + Talk</td><td>Purpose-built CC, stronger dialer, BPO native, lower CC cost</td><td>Market-leading ticketing engine, largest helpdesk ecosystem, Copilot AI</td><td>4.3 / 5</td><td>Annual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== PRICING TAB ===================== -->
+<div id="tab-pricing" class="content" style="display:none">
+
+  <div class="pricing-section">
+    <span class="tier-label">TIER 1 — SMALL: 10–50 Agents</span>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Published Plan / Tier</th>
+            <th class="amber">License Fee Range (per agent/mo)</th>
+            <th class="amber">10 Agents / mo est.</th>
+            <th class="amber">50 Agents / mo est.</th>
+            <th>Omnichannel at this size?</th>
+            <th>Key Caveat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="platform highlight">Call Center Studio</td><td>Multi-Channel Package</td><td>~$50–$70</td><td>~$500–$700</td><td>~$2,500–$3,500</td><td class="yes">Yes</td><td>Custom quote only; no published list price. Estimated from market data</td></tr>
+          <tr><td class="platform">Genesys Cloud CX</td><td>CX 1 (voice) / CX 2 (omni)</td><td>$75–$115</td><td>$750–$1,150</td><td>$3,750–$5,750</td><td class="yes">Yes — CX2 ($115)</td><td>CX1 is voice-only; CX2 is minimum for omnichannel</td></tr>
+          <tr><td class="platform">NICE CXone</td><td>Digital Agent / Essential</td><td>$71–$100</td><td>$710–$1,000</td><td>$3,550–$5,000</td><td class="yes">Yes from $71 digital tier</td><td>Full voice+digital omni ~$100; AI modules add-on extra</td></tr>
+          <tr><td class="platform">Five9</td><td>Core (voice only)</td><td>$159 (Core) / ~$175–$200 (omni)</td><td>$1,590–$2,000</td><td>$7,950–$10,000</td><td class="partial">Omni from Premium — custom quote</td><td>Core ($159) is voice-only; Premium adds digital channels</td></tr>
+          <tr><td class="platform">Talkdesk</td><td>Express (≤25 agents) / Voice Essentials</td><td>$25 (Express, SMB only) / $105–$165</td><td>$250–$1,050</td><td>$5,250–$8,250</td><td class="yes">Yes — Elite $165 is full omni WFM</td><td>Express capped at 25 seats; $105 Voice Ess is entry for larger teams</td></tr>
+          <tr><td class="platform">Amazon Connect</td><td>Pay-as-you-go (no seat license)</td><td>No seat fee — usage-based</td><td>~$180–$400*</td><td>~$900–$2,000*</td><td class="yes">Yes</td><td>*Highly variable. ~$0.018/min voice + $0.004/chat msg. Dev team required</td></tr>
+          <tr><td class="platform">Twilio Flex</td><td>Named User / Active User Hour</td><td>$150/named user OR $1/active user-hour</td><td>$1,500</td><td>$7,500</td><td class="yes">Yes (build it)</td><td>Dev team required to build and maintain; hidden eng cost is significant</td></tr>
+          <tr><td class="platform">RingCentral CC</td><td>Entry Omnichannel</td><td>$65–$90</td><td>$650–$900</td><td>$3,250–$4,500</td><td class="yes">Yes — 20+ channels at entry</td><td>Higher tier adds WFM and AI agent assist; telecom billed separately</td></tr>
+          <tr><td class="platform">8x8 CC</td><td>Contact Center (negotiated)</td><td>$80–$100 (pre-negotiation at SMB)</td><td>$800–$1,000</td><td>$4,000–$5,000</td><td class="yes">Yes</td><td>Published tiers removed; quotes required. Pricing drops 15–25% with negotiation</td></tr>
+          <tr><td class="platform">Freshdesk CC</td><td>Growth / Pro</td><td>$15 (Growth) / $39 (Pro)</td><td>$150–$390</td><td>$750–$1,950</td><td class="partial">Limited omni at Growth; Pro adds skills routing</td><td>Cheapest entry in the market; WhatsApp and WFM need add-ons</td></tr>
+          <tr><td class="platform">Dialpad CC</td><td>Essentials (Ai Contact Center)</td><td>~$80 (estimated — no public list)</td><td>~$800</td><td>~$4,000</td><td class="yes">Yes</td><td>CCaaS pricing not published; requires sales contact for formal quote</td></tr>
+          <tr><td class="platform">Zendesk Suite + Talk</td><td>Suite Team / Suite Professional</td><td>$55 (Team) / $115 (Professional)</td><td>$550–$1,150</td><td>$2,750–$5,750</td><td class="yes">Yes — Suite Professional ($115) is full omni entry</td><td>Talk (voice) requires Suite subscription on top. Usage fees apply per-minute</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pricing-section">
+    <span class="tier-label">TIER 2 — MID-MARKET: 50–300 Agents</span>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Recommended Tier at this Size</th>
+            <th class="amber">License Fee Range (per agent/mo)</th>
+            <th class="amber">100 Agents / mo est.</th>
+            <th class="amber">300 Agents / mo est.</th>
+            <th>WFM at this tier?</th>
+            <th>Key Add-on Costs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="platform highlight">Call Center Studio</td><td>Multi-Channel + AI Power Pack</td><td>~$50–$70</td><td>~$5,000–$7,000</td><td>~$15,000–$21,000</td><td class="partial">Add-on</td><td>AI Power Pack billed separately; WFM via 3rd-party integration</td></tr>
+          <tr><td class="platform">Genesys Cloud CX</td><td>CX 2 / CX 3 (with WFM)</td><td>$115 (CX2) / $155 (CX3)</td><td>$11,500–$15,500</td><td>$34,500–$46,500</td><td class="yes">CX3 includes WFM</td><td>+$40/agent jump from CX2 to CX3; AI suite at CX4 ($240)</td></tr>
+          <tr><td class="platform">NICE CXone</td><td>Essential / Advanced</td><td>$100–$150</td><td>$10,000–$15,000</td><td>$30,000–$45,000</td><td class="yes">Native WFM from mid tiers</td><td>NEVA AI assist, interaction analytics, and speech analytics are add-ons</td></tr>
+          <tr><td class="platform">Five9</td><td>Premium (omni) / Optimum (WFM)</td><td>~$175–$200 (Premium) / ~$200–$229 (Optimum)</td><td>$17,500–$22,900</td><td>$52,500–$68,700</td><td class="yes">Optimum tier</td><td>IVA virtual agent licensing extra; digital channels not in Core</td></tr>
+          <tr><td class="platform">Talkdesk</td><td>Elite (full omni + WFM)</td><td>$165</td><td>$16,500</td><td>$49,500</td><td class="yes">Included in Elite</td><td>9 add-on packs available separately; 3-yr contract preferred for this price</td></tr>
+          <tr><td class="platform">Amazon Connect</td><td>Pay-as-you-go + Contact Lens</td><td>No seat fee</td><td>~$2,700–$6,000*</td><td>~$8,100–$18,000*</td><td class="partial">3rd party or AWS WFM</td><td>Contact Lens analytics, AWS Bedrock AI, dev engineering cost ongoing</td></tr>
+          <tr><td class="platform">Twilio Flex</td><td>Named User</td><td>$150</td><td>$15,000</td><td>$45,000</td><td class="no">Build your own</td><td>Dev team cost significant; all WFM/QM built and maintained separately</td></tr>
+          <tr><td class="platform">RingCentral CC</td><td>Advanced Omnichannel</td><td>$65–$90</td><td>$6,500–$9,000</td><td>$19,500–$27,000</td><td class="yes">Higher tier</td><td>AI agent assist on higher tier; telecom billed pass-through</td></tr>
+          <tr><td class="platform">8x8 CC</td><td>Contact Center (negotiated)</td><td>$60–$90 (post-negotiation at 50–100 agents)</td><td>$6,000–$9,000</td><td>$18,000–$27,000</td><td class="yes">Native</td><td>XCaaS bundle (UC+CC) often cheaper than buying separately</td></tr>
+          <tr><td class="platform">Freshdesk CC</td><td>Pro / Enterprise</td><td>$39 (Pro) / $69 (Enterprise)</td><td>$3,900–$6,900</td><td>$11,700–$20,700</td><td class="no">Not native</td><td>WhatsApp, WFM, advanced analytics all require paid add-ons</td></tr>
+          <tr><td class="platform">Dialpad CC</td><td>Essentials / Advanced (estimated)</td><td>~$80–$115</td><td>~$8,000–$11,500</td><td>~$24,000–$34,500</td><td class="partial">Add-on</td><td>All pricing estimated from market data; sales contact required</td></tr>
+          <tr><td class="platform">Zendesk Suite + Talk</td><td>Suite Professional</td><td>$115 (annual)</td><td>$11,500</td><td>$34,500</td><td class="partial">Via add-on</td><td>Copilot AI add-on $50/agent/mo extra; usage-based Talk minutes on top</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pricing-section">
+    <span class="tier-label">TIER 3 — ENTERPRISE: 300+ Agents</span>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Enterprise Tier</th>
+            <th class="amber">Negotiated Price Range (per agent/mo)</th>
+            <th class="amber">500 Agents / mo est.</th>
+            <th>Typical Discount</th>
+            <th>Min. Commit</th>
+            <th>Enterprise Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="platform highlight">Call Center Studio</td><td>Custom Enterprise / AI Power Pack</td><td>$40–$60 (negotiated)</td><td>~$20,000–$30,000</td><td>15–25%</td><td>Custom</td><td>Google Cloud infra; strong BPO multi-tenant; volume pricing available</td></tr>
+          <tr><td class="platform">Genesys Cloud CX</td><td>CX 3 / CX 4 (full AI suite)</td><td>$115–$240</td><td>~$57,500–$120,000</td><td>10–30%</td><td>Annual / multi-year</td><td>CX4 ($240) is full AI suite; most feature-complete enterprise platform</td></tr>
+          <tr><td class="platform">NICE CXone</td><td>Mpower Advanced / Ultimate</td><td>$135–$249</td><td>~$67,500–$124,500</td><td>15–30%</td><td>Annual</td><td>Best enterprise WFM; NEVA real-time AI; strong compliance suite</td></tr>
+          <tr><td class="platform">Five9</td><td>Optimum / Ultimate</td><td>$200–$229</td><td>~$100,000–$114,500</td><td>10–20%</td><td>Annual</td><td>Best outbound at scale; strongest Salesforce CTI; US-enterprise focused</td></tr>
+          <tr><td class="platform">Talkdesk</td><td>Elite / Experience Clouds (FSI)</td><td>$165–$225</td><td>~$82,500–$112,500</td><td>20–35% EOQ</td><td>3-year preferred</td><td>FSI Experience Cloud ($225) purpose-built for fintech — relevant rec</td></tr>
+          <tr><td class="platform">Amazon Connect</td><td>Pay-as-you-go + AWS EDP</td><td>No seat fee (usage-based)</td><td>~$9,000–$20,000*</td><td>AWS EDP discount</td><td>None</td><td>Lowest TCO at massive scale; AWS Enterprise Discount Program available</td></tr>
+          <tr><td class="platform">Twilio Flex</td><td>Named User / negotiated</td><td>$150 (or negotiated at scale)</td><td>~$75,000</td><td>Negotiable</td><td>None</td><td>TCO rises with dev/maintenance; best for embedding CC into a product</td></tr>
+          <tr><td class="platform">RingCentral CC</td><td>Advanced / Custom</td><td>$65–$90 (negotiated)</td><td>~$32,500–$45,000</td><td>15–25%</td><td>Annual</td><td>UCaaS bundle discount if combined with RingCentral MVP phone system</td></tr>
+          <tr><td class="platform">8x8 CC</td><td>XCaaS Enterprise</td><td>$50–$75 (negotiated)</td><td>~$25,000–$37,500</td><td>25–35%</td><td>Annual / multi-year</td><td>Strongest negotiation leverage of any platform in this list at 200+ agents</td></tr>
+          <tr><td class="platform">Freshdesk CC</td><td>Enterprise</td><td>$69</td><td>~$34,500</td><td>10–15%</td><td>Annual</td><td>Best value per dollar at enterprise; gaps in native WFM are a risk at scale</td></tr>
+          <tr><td class="platform">Dialpad CC</td><td>Enterprise (estimated)</td><td>~$100–$115</td><td>~$50,000–$57,500</td><td>15–25%</td><td>Annual</td><td>Strongest AI at enterprise; pricing opaque — all quotes via sales</td></tr>
+          <tr><td class="platform">Zendesk Suite + Talk</td><td>Suite Enterprise + Copilot</td><td>$155–$209 (Copilot bundle)</td><td>~$77,500–$104,500</td><td>15–30%</td><td>Annual</td><td>AI Agents now billed per resolution (outcome-based), not per seat — variable cost at scale</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">All pricing in USD/month. Enterprise estimates based on published list prices and verified market reports (June 2026). Actual quotes typically 10–35% lower. Amazon Connect figures are usage-based estimates for a typical mid-volume operation. Zendesk Talk usage (per-minute) and AI Agent resolution fees are additional to license costs shown.</p>
+  </div>
+</div>
+
+<!-- ===================== INTEGRATIONS TAB ===================== -->
+<div id="tab-integrations" class="content" style="display:none">
+  <div class="section-title">Integration Ecosystem Comparison</div>
+  <p style="font-size:0.83rem;color:var(--text-mid);margin-bottom:16px;">Integration depth is highlighted as a purchase driver. Bold callouts indicate significant competitive advantage.</p>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Salesforce</th>
+          <th>HubSpot</th>
+          <th>Zendesk</th>
+          <th>ServiceNow</th>
+          <th>MS Teams / 365</th>
+          <th>Zoho CRM</th>
+          <th>n8n / Zapier / Make</th>
+          <th>WhatsApp API</th>
+          <th>Shopify</th>
+          <th>AWS / GCP / Azure</th>
+          <th>Total Native Integrations</th>
+          <th>Integration Highlight</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="platform highlight">Call Center Studio</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ via API</td>
+          <td class="yes">✓ Native</td><td class="partial">Via API</td>
+          <td class="yes">✓ GCP Native</td><td>50+</td>
+          <td><strong>Google Cloud native</strong> — deep Dialogflow, BigQuery, Looker, Vertex AI. AI Connector module for custom AI pipelines.</td>
+        </tr>
+        <tr>
+          <td class="platform">Genesys Cloud CX</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓ Multi-cloud</td><td>300+ AppFoundry</td>
+          <td><strong>Largest marketplace in CCaaS (AppFoundry 300+).</strong> SAP, Oracle, Dynamics 365, Workday, Slack pre-built connectors.</td>
+        </tr>
+        <tr>
+          <td class="platform">NICE CXone</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="partial">Via API</td>
+          <td class="yes">✓</td><td>200+ DEVone</td>
+          <td><strong>CXone Studio</strong> drag-and-drop integration builder. Strong Salesforce Service Cloud CTI. DEVone developer marketplace.</td>
+        </tr>
+        <tr>
+          <td class="platform">Five9</td>
+          <td class="yes">✓ Deep CTI</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="partial">Via API</td>
+          <td class="yes">✓</td><td>100+</td>
+          <td><strong>Industry-leading Salesforce CTI</strong> — embedded agent UI inside Salesforce. ServiceNow and Oracle CX certified integrations.</td>
+        </tr>
+        <tr>
+          <td class="platform">Talkdesk</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td>70+ AppConnect</td>
+          <td><strong>Financial Services Experience Cloud</strong> — pre-built integrations for Temenos, Finacle, and FSI compliance tools. Strong for fintech clients.</td>
+        </tr>
+        <tr>
+          <td class="platform">Amazon Connect</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="partial">Via Lambda</td><td class="yes">✓ Lambda</td>
+          <td class="partial">3rd party</td><td class="yes">✓ via Lambda</td>
+          <td class="yes">✓ AWS Native</td><td>Unlimited (AWS)</td>
+          <td><strong>Native AWS ecosystem</strong> — Lambda, DynamoDB, S3, Bedrock AI, Lex bots, Kinesis. Deepest cloud-native integration story of any platform.</td>
+        </tr>
+        <tr>
+          <td class="platform">Twilio Flex</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Native</td>
+          <td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td>Unlimited (build)</td>
+          <td><strong>Build any integration</strong> via Twilio's full API library. Native n8n, Zapier, Make connectors. Most flexible platform for custom integration work.</td>
+        </tr>
+        <tr>
+          <td class="platform">RingCentral CC</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓ Deep</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td>300+ App Gallery</td>
+          <td><strong>Deepest MS Teams integration</strong> of any CCaaS platform. Full UCaaS+CCaaS shared data layer. Strong Slack + Google Workspace.</td>
+        </tr>
+        <tr>
+          <td class="platform">8x8 CC</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="partial">Via API</td>
+          <td class="yes">✓</td><td>60+</td>
+          <td>XCaaS unified UC+CC data layer. Salesforce, Zendesk, Freshdesk, HubSpot, Microsoft Dynamics native. Good for international distributed teams.</td>
+        </tr>
+        <tr>
+          <td class="platform">Freshdesk CC</td>
+          <td class="partial">Via Zapier</td><td class="yes">✓</td><td class="yes">✓</td><td class="partial">Via API</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Native</td>
+          <td class="partial">Add-on</td><td class="yes">✓ Shopify native</td>
+          <td class="partial">Via API</td><td>1,000+ Freshworks</td>
+          <td><strong>Freshworks ecosystem</strong> — seamless with Freshsales, Freshservice, Freshchat. Largest native marketplace for SMB. Shopify native strong for e-comm clients.</td>
+        </tr>
+        <tr>
+          <td class="platform">Dialpad CC</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="partial">Via API</td>
+          <td class="yes">✓</td><td>70+</td>
+          <td><strong>AI transcription pushed to CRM in real time.</strong> Bi-directional Salesforce and HubSpot sync with auto-populated call notes. Strong Google Workspace.</td>
+        </tr>
+        <tr>
+          <td class="platform">Zendesk Suite + Talk</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓ Self (native)</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td class="yes">✓</td><td class="yes">✓ Shopify native</td>
+          <td class="yes">✓</td><td>1,500+ Marketplace</td>
+          <td><strong>Largest integration marketplace of any platform listed (1,500+).</strong> Best for clients already in Zendesk. Copilot AI integrates across all channels natively.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== RECOMMENDATIONS TAB ===================== -->
+<div id="tab-recommendation" class="content" style="display:none">
+  <div class="section-title">Client Recommendations by Scenario</div>
+
+  <div class="rec-box">
+    <h4>🏆 Best Overall for Fintech BPO / Contact Center (Mid-Market 50–300 Agents)</h4>
+    <p>For a fintech client running a cloud-only omnichannel contact center needing voice, chat, email, WhatsApp, SMS with compliance (PCI-DSS, SOC 2) and strong CRM integration.</p>
+    <div class="platforms">
+      <span class="rec-tag amber">Genesys Cloud CX — CX2/CX3</span>
+      <span class="rec-tag">Talkdesk — Elite / FSI Experience Cloud</span>
+      <span class="rec-tag">NICE CXone — Mpower Digital/Advanced</span>
+    </div>
+  </div>
+
+  <div class="rec-box">
+    <h4>💰 Best Value — Small Team (10–50 Agents, Cost-Sensitive)</h4>
+    <p>Freshdesk Pro works if already on Freshworks stack. Talkdesk Express is viable under 25 seats. Call Center Studio competes here on pricing flexibility and BPO-native setup. Zendesk Suite Team is an option if the client already uses Zendesk for ticketing.</p>
+    <div class="platforms">
+      <span class="rec-tag amber">Call Center Studio — Multi-Channel</span>
+      <span class="rec-tag">Talkdesk Express (under 25 agents)</span>
+      <span class="rec-tag">Freshdesk CC — Pro</span>
+      <span class="rec-tag">Zendesk Suite Team ($55)</span>
+    </div>
+  </div>
+
+  <div class="rec-box">
+    <h4>🤖 Best AI-First Platform (Agent Assist + Automation Priority)</h4>
+    <p>If the client's driver is AI-assisted agents, real-time transcription, sentiment analysis, and bot deflection. Dialpad and Talkdesk bake AI into base plans without extra licensing.</p>
+    <div class="platforms">
+      <span class="rec-tag">Talkdesk — AI native in every tier</span>
+      <span class="rec-tag">Dialpad CC — live transcription + sentiment</span>
+      <span class="rec-tag">NICE CXone — NEVA AI real-time coaching</span>
+      <span class="rec-tag amber">Call Center Studio — AI Power Pack</span>
+    </div>
+  </div>
+
+  <div class="rec-box">
+    <h4>☁️ Best for Developer / Custom-Build Teams</h4>
+    <p>If the client has in-house developers and wants to embed contact center into their own fintech product or needs maximum API control — purpose-built for that use case.</p>
+    <div class="platforms">
+      <span class="rec-tag">Twilio Flex — maximum flexibility</span>
+      <span class="rec-tag">Amazon Connect — AWS ecosystem</span>
+    </div>
+  </div>
+
+  <div class="rec-box">
+    <h4>🌍 Best for Global / Multi-Region Operations (300+ Agents)</h4>
+    <p>Distributed teams across US, UK, APAC, or Pakistan-based BPO with global number needs. These platforms have the strongest infrastructure, number inventory, and data residency options.</p>
+    <div class="platforms">
+      <span class="rec-tag">Genesys Cloud CX</span>
+      <span class="rec-tag">NICE CXone</span>
+      <span class="rec-tag">8x8 CC — XCaaS global</span>
+      <span class="rec-tag amber">Call Center Studio — Google Cloud infra</span>
+    </div>
+  </div>
+
+  <div class="rec-box" style="border-left-color: var(--amber);">
+    <h4>📌 Where Call Center Studio Wins vs the Field</h4>
+    <p>CCS punches above its weight in BPO multi-tenant setups, pricing flexibility (no hard published minimums to negotiate against), WhatsApp native, Google Cloud infrastructure (Dialogflow, Vertex AI, BigQuery), and no-code configuration without a dev team. Main gaps vs enterprise leaders: WFM maturity (Genesys/NICE are stronger), brand recognition in US/UK enterprise, and limited marketplace depth vs Genesys AppFoundry or Zendesk's 1,500+ integrations.</p>
+    <div class="platforms">
+      <span class="rec-tag amber">Strong: BPO multi-tenant</span>
+      <span class="rec-tag amber">Strong: Google Cloud AI native</span>
+      <span class="rec-tag amber">Strong: WhatsApp omnichannel</span>
+      <span class="rec-tag amber">Strong: Pricing flexibility</span>
+    </div>
+  </div>
+
+  <div class="sources-box">
+    <strong style="color:var(--navy)">Sources:</strong> Platform28 — Genesys &amp; Five9 pricing guides (Feb 2026) &nbsp;|&nbsp; Prospeo — Talkdesk pricing review (2026) &nbsp;|&nbsp; GetVoIP — CCaaS comparison (Jan 2026) &nbsp;|&nbsp; Vendr — 8x8 pricing data (Feb 2026) &nbsp;|&nbsp; AWS Connect pricing page (June 2026) &nbsp;|&nbsp; JustCall — CCS pricing analysis &nbsp;|&nbsp; CloudTalk — Zendesk Talk pricing guide (Apr 2026) &nbsp;|&nbsp; Voiceflow — Zendesk pricing breakdown (2026) &nbsp;|&nbsp; Ringover — call center comparison (Jan 2026) &nbsp;|&nbsp; G2 reviews &amp; Gartner Peer Insights (2026)
+  </div>
+</div>
+
+<!-- ===================== GLOSSARY TAB ===================== -->
+<div id="tab-glossary" class="content" style="display:none">
+  <div class="section-title">Glossary of Terms Used in This Comparison</div>
+  <p style="font-size:0.83rem;color:var(--text-mid);margin-bottom:20px;">Platform-specific product names, industry acronyms, and technical terms explained in plain language.</p>
+
+  <div style="margin-bottom:20px;">
+    <div class="section-title" style="font-size:0.9rem;margin-bottom:12px">Platform-Specific Terms</div>
+    <div class="glossary-grid">
+
+      <div class="gloss-card">
+        <div class="term">AI Power Pack</div>
+        <div class="platform-tag amber">Call Center Studio</div>
+        <p>An add-on package for Call Center Studio that layers AI capabilities onto any base plan. Includes AI-driven chatbots, intelligent IVR, sentiment analysis, automated quality scoring, and the AI Connector module for plugging in external AI pipelines (e.g. Google Dialogflow, OpenAI). Not included in standard omnichannel plans — billed separately.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">NEVA AI (Next-gen EVAluation)</div>
+        <div class="platform-tag">NICE CXone</div>
+        <p>NICE CXone's real-time agent assist AI. NEVA watches the agent's screen during a live call, listens to the conversation, and automatically surfaces suggested responses, compliance scripts, and next-best-action prompts — without the agent needing to search. Think of it as a live co-pilot sitting next to each agent during every interaction.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Mpower (Ultimate / Advanced)</div>
+        <div class="platform-tag">NICE CXone</div>
+        <p>NICE CXone's top-tier product family rebranded in 2024. Mpower bundles the full CXone contact center platform with advanced AI, workforce engagement management (WEM), quality management, analytics, and interaction recording into one subscription. "Digital Agent" ($71) is the entry; "Mpower Ultimate" ($249) is the enterprise ceiling.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">CX1 / CX2 / CX3 / CX4</div>
+        <div class="platform-tag">Genesys Cloud CX</div>
+        <p>Genesys Cloud's four license tiers. CX1 ($75) is voice-only with basic routing. CX2 ($115) adds omnichannel (email, chat, SMS, social, WhatsApp) — this is where most teams start. CX3 ($155) adds Workforce Management (scheduling, forecasting, quality management). CX4 ($240) is the full AI suite with advanced speech analytics, predictive routing, and workforce engagement.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">AppFoundry</div>
+        <div class="platform-tag">Genesys Cloud CX</div>
+        <p>Genesys Cloud's integration marketplace with 300+ pre-built connectors. Covers CRMs (Salesforce, SAP, Oracle), WFM tools, AI vendors, analytics platforms, and vertical-specific apps. Comparable to an "app store" for your contact center — most integrations install in minutes without dev work.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Voice Essentials / Elite / Express</div>
+        <div class="platform-tag">Talkdesk</div>
+        <p>Talkdesk's main licensing tiers. <strong>Express</strong> ($25/agent) is for SMBs under 25 seats. <strong>Voice Essentials</strong> ($105) is the base plan for larger teams with inbound/outbound voice. <strong>Elite</strong> ($165) adds WFM, quality management, and full omnichannel. <strong>Experience Clouds</strong> ($225) are industry-specific builds (Financial Services, Healthcare, Retail) with pre-built compliance workflows.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Financial Services Experience Cloud</div>
+        <div class="platform-tag">Talkdesk</div>
+        <p>Talkdesk's pre-built contact center specifically for fintech and financial services. Includes PCI-DSS compliant payment handling, pre-built integrations with core banking systems (Temenos, Finacle), compliance scripts, fraud detection workflows, and financial services-specific reporting. Priced at $225/agent/month — relevant for a fintech client recommendation.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">IVA (Intelligent Virtual Assistant)</div>
+        <div class="platform-tag">Five9</div>
+        <p>Five9's AI-powered self-service bot. Unlike a basic IVR menu (press 1 for billing), an IVA uses Natural Language Understanding (NLU) to have a real conversation with the customer — understanding intent, asking follow-up questions, and resolving issues without a human agent. Available across voice and digital channels. Licensed separately from the base platform.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Core / Premium / Optimum / Ultimate</div>
+        <div class="platform-tag">Five9</div>
+        <p>Five9's four pricing tiers. <strong>Core</strong> ($159) is voice-only inbound/outbound. <strong>Premium</strong> adds digital channels (email, chat, SMS, WhatsApp) — this is the omnichannel entry. <strong>Optimum</strong> adds Workforce Engagement Management (WFM + QM). <strong>Ultimate</strong> ($229) is the full AI suite. Premium and above require a custom quote from Five9 sales.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Contact Lens</div>
+        <div class="platform-tag">Amazon Connect</div>
+        <p>Amazon Connect's built-in analytics and quality management layer. Uses AWS AI (machine learning, NLP) to automatically transcribe calls, detect sentiment, flag compliance issues, and score agent performance — all in real time and post-call. Billed separately per voice minute. Replaces what other platforms charge $20–$50/agent/month for as a separate WFM/QM add-on.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">XCaaS (Experience Communications as a Service)</div>
+        <div class="platform-tag">8x8</div>
+        <p>8x8's unified platform combining UCaaS (Unified Communications — phone, video, messaging for employees) and CCaaS (Contact Center for customer-facing agents) into a single subscription and data layer. The advantage: agent and employee communication data sits in one place, so supervisors can see everything without switching platforms. Relevant for clients who want to replace their phone system and contact center in one move.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Copilot</div>
+        <div class="platform-tag">Zendesk</div>
+        <p>Zendesk's AI agent-assist add-on ($50/agent/month). Copilot listens to live conversations across all channels and suggests replies, summarizes ticket history, drafts responses, and auto-fills forms. Works alongside Zendesk's separate "AI Agents" (bots that fully handle customer queries). As of 2026, Copilot is an explicit add-on on top of any Suite plan.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">AI Agents (Outcome-Based Pricing)</div>
+        <div class="platform-tag">Zendesk</div>
+        <p>Zendesk's AI bots that autonomously resolve customer queries without human involvement. A major 2026 change: these are now billed per successful resolution (outcome-based), not per seat or per interaction. This means cost is variable — more resolutions = higher bill, but also lower human agent cost. Important to model volume carefully when recommending Zendesk to a high-traffic client.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Suite Team / Professional / Enterprise</div>
+        <div class="platform-tag">Zendesk</div>
+        <p>Zendesk's omnichannel product tiers. <strong>Suite Team</strong> ($55/agent) includes messaging, live chat, social, basic voice, and essential AI agents. <strong>Suite Professional</strong> ($115) adds skills-based routing, IVR phone menus, CSAT surveys, HIPAA compliance, and up to 5 help centers — this is the practical entry for running a real contact center. <strong>Suite Enterprise + Copilot</strong> ($155–$209) adds sandboxes, approval workflows, and advanced customization.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">DEVone / CXone Studio</div>
+        <div class="platform-tag">NICE CXone</div>
+        <p>NICE CXone's developer ecosystem. <strong>DEVone</strong> is the partner marketplace (200+ pre-built apps). <strong>CXone Studio</strong> is a drag-and-drop no-code flow builder for designing call flows, routing rules, and integration logic — without writing code. Comparable to Genesys's Architect tool.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">AI Connector</div>
+        <div class="platform-tag amber">Call Center Studio</div>
+        <p>Call Center Studio's module for connecting external AI services into the contact center workflow. Allows integration of Google Dialogflow, OpenAI GPT, or any custom AI model into CCS's IVR, chat, and routing logic via API. When combined with the AI Power Pack, it enables fully custom AI-driven interactions without replacing the core CCS platform.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <div class="section-title" style="font-size:0.9rem;margin-bottom:12px">Industry / Technical Acronyms</div>
+    <div class="glossary-grid">
+
+      <div class="gloss-card">
+        <div class="term">CCaaS</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>Contact Center as a Service. A cloud-based contact center platform delivered via subscription, with no on-premise hardware. The client pays per agent per month and the vendor handles infrastructure, updates, and uptime. All 12 platforms in this comparison are CCaaS.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">UCaaS</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>Unified Communications as a Service. Cloud-based employee communication tools — business phone, video calls, team messaging, and voicemail. Platforms like RingCentral, 8x8, and Dialpad offer UCaaS + CCaaS bundles, meaning the client gets both internal comms and the customer contact center under one bill.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">WFM (Workforce Management)</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>Tools that help supervisors forecast call volume, schedule agents optimally, track adherence (are agents on shift as scheduled?), and manage overtime. A true WFM module is important at 50+ agents — without it, scheduling is manual. Genesys CX3, NICE CXone, Talkdesk Elite, and Five9 Optimum include WFM natively. Most other platforms require a third-party WFM tool (e.g. Calabrio, Verint, NICE IEX).</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">QM (Quality Management)</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>Tools for evaluating agent interactions — call recording, screen recording, scorecards, agent evaluations, and coaching workflows. QM is how supervisors identify training needs and ensure compliance. Most enterprise platforms include basic QM; advanced AI-powered QM (auto-scoring 100% of calls) is typically an add-on or higher tier.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">ACD (Automatic Call Distributor)</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>The routing engine that directs incoming calls (or any contact) to the right agent or queue based on rules. Basic ACD routes by availability. Advanced ACD uses skills-based routing (send Spanish speakers to Spanish agents), priority routing (VIP customers go to the front), and predictive routing (AI assigns based on historical match score between customer and agent).</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">IVR (Interactive Voice Response)</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>The automated phone menu system customers hear when they call — "Press 1 for billing, Press 2 for support." Modern IVR includes speech recognition (say "billing" instead of pressing 1) and integrates with CRM to personalize options based on caller history. IVA (Intelligent Virtual Assistant) is the next evolution — conversational AI that replaces the rigid menu structure.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">PCI-DSS</div>
+        <div class="platform-tag gray">Compliance</div>
+        <p>Payment Card Industry Data Security Standard. Required for any contact center that handles cardholder data (credit/debit card numbers) over voice or digital channels. PCI-DSS compliant platforms ensure call recordings are paused during card capture, data is encrypted, and access is controlled. Critical for fintech clients. All 12 platforms listed are PCI-DSS certified.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">SOC 2</div>
+        <div class="platform-tag gray">Compliance</div>
+        <p>Service Organization Control 2. An independent audit certification that verifies the vendor's systems for security, availability, processing integrity, confidentiality, and privacy. SOC 2 Type II (audited over a period of time, not just a point in time) is typically required by enterprise clients and financial services companies as a vendor prerequisite. All 12 platforms are SOC 2 certified.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Predictive Dialer</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>An outbound calling engine that automatically dials multiple numbers simultaneously, predicts agent availability, and only connects a live answer to an available agent — dropping unanswered, busy, or voicemail calls. Significantly increases agent talk time in outbound campaigns. Compared to a progressive dialer (one call per agent at a time) or a power dialer (adjustable ratio). Important for collections, sales, and appointment setting teams.</p>
+      </div>
+
+      <div class="gloss-card">
+        <div class="term">Omnichannel vs Multichannel</div>
+        <div class="platform-tag gray">Industry Term</div>
+        <p>Often used interchangeably but technically different. <strong>Multichannel</strong> means the business is present on multiple channels (phone, email, chat) but each channel is separate — customer data doesn't flow between them. <strong>Omnichannel</strong> means a unified agent desktop where all channels share context — if a customer emails then calls, the agent sees the full thread. All 12 platforms in this comparison offer true omnichannel, not just multichannel.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('[id^="tab-"]').forEach(function(t){ t.style.display='none'; });
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    document.getElementById('tab-'+id).style.display='block';
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
